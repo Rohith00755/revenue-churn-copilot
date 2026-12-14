@@ -1,0 +1,5 @@
+project_id      = "your-gcp-project-id"
+region          = "us-central1"
+dataset_id      = "revguard_analytics"
+container_image = "us-central1-docker.pkg.dev/your-gcp-project-id/revguard-repo/revguard-copilot:latest"
+enable_cloud_sql = false

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RevGuard AI — Revenue & Churn Intelligence Copilot</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">RG</div>
+        <div>
+          <h1>RevGuard AI</h1>
+          <p class="subtitle">TensorFlow Multi-Task Risk &middot; DuckDB / BigQuery SQL &middot; Gemini Copilot</p>
+        </div>
+      </div>
+      <div class="status-pills" id="statusPills">
+        <span class="pill" id="pillWarehouse">Warehouse: loading...</span>
+        <span class="pill" id="pillModel">TensorFlow: loading...</span>
+        <span class="pill" id="pillLLM">LLM: loading...</span>
+      </div>
+    </header>
+
+    <nav class="tab-nav" role="tablist">
+      <button class="tab-btn active" data-tab="overview">Executive Overview</button>
+      <button class="tab-btn" data-tab="inspector">Account Inspector &amp; Simulator</button>
+      <button class="tab-btn" data-tab="sql">NL-to-SQL Explorer</button>
+      <button class="tab-btn" data-tab="models">TensorFlow Observatory</button>
+    </nav>
+
+    <main class="content">
+      <!-- TAB 1: OVERVIEW -->
+      <section class="tab-panel active" id="tab-overview">
+        <div class="kpi-grid" id="overviewKpis"></div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head">
+              <h2>12-Month Observed Churn &amp; Seat Utilization</h2>
+              <span class="badge">SQL Mart Trend</span>
+            </div>
+            <div id="trendChart" class="chart-box"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>ARR at Risk by Segment</h2>
+              <span class="badge">TensorFlow Scored</span>
+            </div>
+            <div id="segmentChart" class="chart-box"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>Top Accounts Ranked by ARR at Risk</h2>
+            <span class="hint">Click any account to open What-If Simulator &amp; Gemini Retention Brief</span>
+          </div>
+          <div class="table-wrap">
+            <table id="topRiskTable">
+              <thead>
+                <tr>
+                  <th>Account</th>
+                  <th>Segment</th>
+                  <th>Plan</th>
+                  <th>ARR</th>
+                  <th>Churn Prob</th>
+                  <th>ARR at Risk</th>
+                  <th>90d NRR</th>
+                  <th>Renewal</th>
+                  <th>Primary TensorFlow Driver</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: ACCOUNT INSPECTOR & SIMULATOR -->
+      <section class="tab-panel" id="tab-inspector">
+        <div class="card filter-bar">
+          <div class="filter-group">
+            <label for="accountSearch">Find Account</label>
+            <input type="text" id="accountSearch" placeholder="Search company or ACC-0001..." />
+          </div>
+          <div class="filter-group">
+            <label for="segmentFilter">Segment</label>
+            <select id="segmentFilter">
+              <option value="All">All Segments</option>
+              <option value="Enterprise">Enterprise</option>
+              <option value="Mid-Market">Mid-Market</option>
+              <option value="SMB">SMB</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="tierFilter">Risk Tier</label>
+            <select id="tierFilter">
+              <option value="All">All Tiers</option>
+              <option value="Critical">Critical</option>
+              <option value="High">High</option>
+              <option value="Moderate">Moderate</option>
+              <option value="Low">Low</option>
+            </select>
+          </div>
+          <div class="filter-group grow">
+            <label for="accountSelect">Selected Account</label>
+            <select id="accountSelect"></select>
+          </div>
+        </div>
+
+        <div class="inspector-grid">
+          <div class="card">
+            <div class="card-head">
+              <h2 id="inspCompanyTitle">Select an Account</h2>
+              <span id="inspRiskBadge" class="risk-badge">--</span>
+            </div>
+            <div class="meta-strip" id="inspMetaStrip"></div>
+            <h3 class="section-sub">TensorFlow Input-Gradient Drivers</h3>
+            <div id="inspDrivers" class="driver-list"></div>
+            <h3 class="section-sub">12-Month Seat Utilization History</h3>
+            <div id="inspHistoryChart" class="chart-box compact"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Live TensorFlow What-If Risk Simulator</h2>
+              <button class="btn-secondary" id="resetSimBtn">Reset</button>
+            </div>
+            <div class="sim-score-banner" id="simBanner"></div>
+            <div class="sliders-grid">
+              <label class="slider-item">
+                <span>Seat Utilization <strong id="valUtil">55%</strong></span>
+                <input type="range" id="simUtil" min="5" max="120" value="55" />
+              </label>
+              <label class="slider-item">
+                <span>MoM API Velocity <strong id="valApi">0%</strong></span>
+                <input type="range" id="simApi" min="-80" max="80" value="0" />
+              </label>
+              <label class="slider-item">
+                <span>Failed Payments (3m) <strong id="valFail">0</strong></span>
+                <input type="range" id="simFail" min="0" max="4" value="0" />
+              </label>
+              <label class="slider-item">
+                <span>High-Severity Tickets (3m) <strong id="valTickets">0</strong></span>
+                <input type="range" id="simTickets" min="0" max="8" value="0" />
+              </label>
+              <label class="slider-item">
+                <span>Feature Adoption Score <strong id="valAdopt">60</strong></span>
+                <input type="range" id="simAdopt" min="10" max="98" value="60" />
+              </label>
+              <label class="slider-item">
+                <span>Executive Sponsor Engaged <strong id="valSponsor">Yes</strong></span>
+                <input type="range" id="simSponsor" min="0" max="1" value="1" />
+              </label>
+            </div>
+            <div class="sim-actions">
+              <button class="btn-primary" id="runBriefBtn">Generate Gemini Retention Action Brief</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" id="copilotCard">
+          <div class="card-head">
+            <h2>AI Retention Action Brief &amp; Customer Outreach</h2>
+            <span class="badge" id="briefProviderBadge">Ready</span>
+          </div>
+          <div id="copilotBody" class="copilot-body">
+            <p class="muted">Click <strong>Generate Gemini Retention Action Brief</strong> above to synthesize SQL telemetry, TensorFlow risk attributions, and RAG retention playbooks.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: NL-TO-SQL -->
+      <section class="tab-panel" id="tab-sql">
+        <div class="card">
+          <div class="card-head">
+            <h2>Ask the Revenue Warehouse in Plain English</h2>
+            <span class="badge">Read-Only Guardrailed SQL</span>
+          </div>
+          <div class="sql-presets">
+            <button class="preset-chip" data-q="Show top Enterprise accounts by ARR at risk">Enterprise ARR at risk</button>
+            <button class="preset-chip" data-q="Which accounts have failed payments or past due invoices?">Failed payments &amp; dunning</button>
+            <button class="preset-chip" data-q="Show accounts with high-severity support tickets and escalations">Support escalations</button>
+            <button class="preset-chip" data-q="Which healthy accounts are expansion ready with high NRR?">Expansion candidates</button>
+            <button class="preset-chip" data-q="Summarize revenue at risk by region">Breakdown by region</button>
+            <button class="preset-chip" data-q="Show monthly churn and utilization trend over time">12-month trend</button>
+          </div>
+          <form id="sqlForm" class="sql-input-row">
+            <input type="text" id="sqlQuestion" placeholder="e.g., Show top Enterprise accounts with failed payments and high churn probability..." required />
+            <button type="submit" class="btn-primary">Run AI SQL Query</button>
+          </form>
+        </div>
+
+        <div class="card" id="sqlResultCard" style="display:none;">
+          <div class="card-head">
+            <h2>Query Synthesis &amp; Results</h2>
+            <span class="badge" id="sqlMetaBadge"></span>
+          </div>
+          <div id="sqlAnswer" class="sql-answer"></div>
+          <pre id="sqlCodeBlock" class="code-block"></pre>
+          <div class="table-wrap" id="sqlTableWrap"></div>
+        </div>
+      </section>
+
+      <!-- TAB 4: TENSORFLOW OBSERVATORY -->
+      <section class="tab-panel" id="tab-models">
+        <div class="kpi-grid" id="modelSplitKpis"></div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2>Benchmark: TensorFlow Multi-Task Wide &amp; Deep vs Baselines</h2>
+            <span class="badge">Chronological + Zero Account Overlap</span>
+          </div>
+          <div class="table-wrap">
+            <table id="modelBenchTable">
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>PR-AUC (95% CI)</th>
+                  <th>ROC-AUC (95% CI)</th>
+                  <th>F1 Score</th>
+                  <th>Brier (Calib.)</th>
+                  <th>NRR MAE (%)</th>
+                  <th>Latency (ms)</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-head">
+              <h2>Global Permutation Importance (PR-AUC Drop)</h2>
+              <span class="badge">Test Holdout</span>
+            </div>
+            <div id="importanceChart" class="chart-box"></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Slice Error Analysis &amp; Confusion Matrix</h2>
+              <span class="badge">Fairness &amp; Calibration</span>
+            </div>
+            <div id="sliceAndCmBox"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
