@@ -7,6 +7,14 @@ An end-to-end production-styled ML, SQL, Cloud, and LLM platform combining:
 - **GCP Deployment Blueprint**: Multi-stage `Dockerfile`, `cloudbuild.yaml`, and Terraform IaC (`infra/gcp/`) for BigQuery, Cloud Storage, Artifact Registry, Secret Manager, optional Cloud SQL PostgreSQL, and Cloud Run.
 - **FastAPI + Web Dashboard**: Interactive 4-tab executive analytics studio (`Executive Overview`, `Account Inspector & Simulator`, `NL-to-SQL Explorer`, `TensorFlow Observatory`).
 
+![RevGuard AI workflow. Synthetic accounts to TensorFlow model to FastAPI dashboard](docs/workflow.svg)
+
+## Explore one account
+
+Open **Account Inspector & Simulator** after local setup. Record the baseline churn probability, change one activity input and compare the new estimate. Restore the original input and check that the baseline returns.
+
+**Verification** — Run `pytest -v` for the automated checks. The simulator shows model sensitivity on synthetic accounts. A score change alone cannot establish that an intervention prevents churn.
+
 ## Quickstart (Local End-to-End)
 
 ```powershell
